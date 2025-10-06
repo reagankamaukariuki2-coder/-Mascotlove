@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mascot Love - Contact</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <h1 class="IMG-20250926-WA0022[1].jpg">Mascot Love</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="contact fade-in">
+    <h2>Contact Us</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+  </section>
+
+  <button id="backToTop">⬆</button>
+  <script src="script.js"></script>
+<footer>
+ 
+  <div class="social-icons">
+    <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+    <a href="https://wa.me/254719264063" target="_blank"><i class="fab fa-whatsapp"></i></a>
+  </div>
+</footer>
+ <footer>
+    <p>&copy; 2025 Mascot Love. All Rights Reserved.</p>
+    <a href="#top" class="back-to-top">Back to Top</a>
+  </footer>
+  <div class="ocean">
+  <div class="wave"></div>
+  <div class="wave"></div>
+  <div class="wave"></div>
+</div>
+
+
+
+
+ <title>Mascot Love - WhatsApp Chat</title>
+ <!-- ===== WhatsApp Chat Widget (drop into your page, before </body>) ===== -->
+<style>
+  /* Widget wrapper */
+  #wh-widget {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    z-index: 9999;
+    font-family: Arial, sans-serif;
+  }
+
+  /* Floating button */
+  #wh-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#25D366,#128C7E);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: transform .18s;
+  }
+  #wh-btn:hover { transform: scale(1.06); }
+
+  /* Small WhatsApp SVG icon inside button */
+  #wh-btn svg { width: 24px; height: 24px; }
+
+  /* Chat box */
+  #wh-chat {
+    width: 320px;
+    max-width: calc(100vw - 40px);
+    background: #e7efe9; /* light chat background */
+    border-radius: 12px;
+    box-shadow: 0 8px 26px rgba(0,0,0,0.25);
+    overflow: hidden;
+    display: none; /* toggled by JS */
+    flex-direction: column;
+    margin-bottom: 10px;
+  }
+
+  /* Header */
+  .wh-header {
+    background: linear-gradient(135deg,#075E54,#128C7E);
+    color: #fff;
+    padding: 10px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .wh-avatar {
+    width: 36px; height: 36px; border-radius: 50%; object-fit: cover;
+    border: 2px solid rgba(255,255,255,0.15);
+  }
+  .wh-info { display:flex; flex-direction:column; line-height:1; }
+  .wh-name { font-weight:700; font-size:14px; }
+  .wh-status { font-size:12px; color:rgba(255,255,255,0.9); }
+
+  /* Body (messages) */
+  .wh-body {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 200px;
+    overflow-y: auto;
+    background: linear-gradient(180deg,#e7efe9,#f3faf5);
+  }
+
+  .msg {
+    max-width: 78%;
+    padding: 8px 10px;
+    border-radius: 10px;
+    position: relative;
+    font-size: 14px;
+    line-height: 1.3;
+    word-wrap: break-word;
+  }
+  .msg .ts { font-size:11px; color:#666; margin-top:6px; display:block; text-align:right; }
+
+  .bot { background: #fff; align-self: flex-start; border-top-left-radius: 4px; }
+  .user { background: #dcf8c6; align-self: flex-end; border-top-right-radius: 4px; }
+
+  /* Footer (input) */
+  .wh-footer {
+    display:flex;
+    gap:8px;
+    padding:10px;
+    background:#fff;
+    align-items:center;
+  }
+
+  #wh-input {
+    flex: 1;
+    min-height:44px;
+    resize: none;
+    border-radius: 10px;
+    border: 1px solid #d9e7df;
+    padding: 8px 10px;
+    font-size: 14px;
+    background: linear-gradient(180deg,#fff,#f0fbf6);
+    color: #222; /* ensure visible text */
+    outline: none;
+  }
+
+  #wh-send {
+    background: linear-gradient(135deg,#25D366,#128C7E);
+    color:#fff;
+    border:none;
+    padding:10px 12px;
+    border-radius: 8px;
+    cursor:pointer;
+    font-weight:700;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+  }
+  #wh-send:active { transform: translateY(1px); }
+
+  /* Helper to show small "online" dot if needed */
+  .online-dot {
+    width:8px; height:8px; background:#4ff; border-radius:50%;
+    margin-left:4px; align-self:center; opacity:0.9;
+  }
+
+  /* Small responsive tweak */
+  @media (max-width:420px) {
+    #wh-chat { width: 92vw; right: 4vw; }
+  }
+</style>
+
+<div id="wh-widget" aria-hidden="false">
+  <div style="display:flex;flex-direction:column;align-items:flex-end;">
+    <!-- Chat box -->
+    <div id="wh-chat" role="dialog" aria-labelledby="wh-title" aria-hidden="true">
+      <div class="wh-header">
+        <!-- Avatar: replace src with your logo if you want -->
+        <img class="wh-avatar" src="https://cdn-icons-png.flaticon.com/512/2490/2490055.png" alt="MascotLove">
+        <div class="wh-info">
+          <div class="wh-name" id="wh-title">MascotLove Support</div>
+          <div class="wh-status" id="wh-status">online</div>
+        </div>
+        <div style="margin-left:auto;">
+          <button id="wh-close" aria-label="Close chat" style="background:none;border:none;color:rgba(255,255,255,0.9);font-size:20px;cursor:pointer">✕</button>
+        </div>
+      </div>
+
+      <div class="wh-body" id="wh-body" aria-live="polite">
+        <!-- initial bot greeting -->
+        <div class="msg bot" id="initial-greet">
+          👋 Hi! Welcome to MascotLove — how can we make your event special today?
+          <span class="ts" aria-hidden="true">now</span>
+        </div>
+      </div>
+
+      <div class="wh-footer">
+        <textarea id="wh-input" rows="2" placeholder="👋 Hi! Welcome to MascotLove — how can we make your event special today?" aria-label="Type your message"></textarea>
+        <button id="wh-send" aria-label="Send message">Send</button>
+      </div>
+    </div>
+
+    <!-- Floating button -->
+    <button id="wh-btn" aria-label="Open WhatsApp chat" title="Chat with us">
+      <!-- simple inline WhatsApp-like SVG -->
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20.52 3.481c-2.25-2.25-5.24-3.117-8.09-2.527C6.07 1.376 2.7 5.14 3.01 9.52c.08 1.18.51 2.6 1.23 3.86L3 21l7.77-1.31c1.22.45 2.52.69 3.84.69 4.4 0 8.15-3.7 7.56-8.03-.3-2.86-1.99-5.33-4.65-7z" fill="#fff"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const phoneNumber = '254712345678'; // ← REPLACE with your WhatsApp number (no +, no spaces)
+    const autoOpenMs = 3000;            // auto-open delay (ms) after page load
+    const autoCloseAfterSend = 800;     // auto close chat UI after send (ms)
+
+    const whBtn = document.getElementById('wh-btn');
+    const whChat = document.getElementById('wh-chat');
+    const whClose = document.getElementById('wh-close');
+    const whBody = document.getElementById('wh-body');
+    const whInput = document.getElementById('wh-input');
+    const whSend = document.getElementById('wh-send');
+    const whStatus = document.getElementById('wh-status');
+
+    if (!whBtn || !whChat) return; // safety
+
+    // Toggle chat visibility
+    function openChat(prefillMessage) {
+      whChat.style.display = 'flex';
+      whChat.setAttribute('aria-hidden','false');
+      whInput.focus();
+      if (prefillMessage) {
+        whInput.value = prefillMessage;
+        // place cursor at end
+        const len = whInput.value.length;
+        whInput.setSelectionRange(len, len);
+      }
+    }
+    function closeChat() {
+      whChat.style.display = 'none';
+      whChat.setAttribute('aria-hidden','true');
+    }
+
+    whBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (whChat.style.display === 'flex') closeChat();
+      else openChat();
+    });
+
+    whClose.addEventListener('click', function () {
+      closeChat();
+    });
+
+    // Add message to chat (type: 'bot'|'user')
+    function addMessage(type, text) {
+      const el = document.createElement('div');
+      el.className = 'msg ' + (type === 'user' ? 'user' : 'bot');
+      const now = new Date();
+      const ts = now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+      el.innerHTML = `${escapeHtml(text)}<span class="ts">${ts}</span>`;
+      whBody.appendChild(el);
+      whBody.scrollTop = whBody.scrollHeight;
+    }
+
+    // Escape HTML to avoid injection from user input
+    function escapeHtml(unsafe) {
+      return unsafe
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Send handler (open WhatsApp window)
+    function sendToWhatsApp(message) {
+      const safeMsg = message.trim();
+      if (!safeMsg) return;
+      // add user message to UI
+      addMessage('user', safeMsg);
+      // open small WhatsApp window (does not replace current tab)
+      const url = 'https://wa.me/' + 254719264063+ '?text=' + encodeURIComponent(safeMsg);
+      try {
+        window.open(url, 'whatsappWindow', 'width=520,height=640');
+      } catch (err) {
+        // fallback to _blank
+        window.open(url, '_blank');
+      }
+      // clear input
+      whInput.value = '';
+      // optionally auto-close the chat UI shortly after send
+      setTimeout(closeChat, autoCloseAfterSend);
+    }
+
+    // Button click
+    whSend.addEventListener('click', function () {
+      const msg = whInput.value;
+      if (!msg.trim()) {
+        // gently highlight input
+        whInput.style.boxShadow = '0 0 0 3px rgba(255, 205, 165, 0.6)';
+        setTimeout(()=> whInput.style.boxShadow = '', 700);
+        return;
+      }
+      sendToWhatsApp(msg);
+    });
+
+    // Allow Enter key to send (Shift+Enter for newline)
+    whInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        whSend.click();
+      }
+    });
+
+    // Auto-open with welcome prefill after delay (change to placeholder vs value as you prefer)
+    setTimeout(() => {
+      // If chat isn't open yet, open and prefill welcome message
+      if (whChat.style.display !== 'flex') {
+        openChat('');
+      }
+    }, autoOpenMs);
+
+    // Update "online" -> "last seen" after 15s (demo)
+    setTimeout(() => {
+      const now = new Date();
+      const ts = now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+      whStatus.textContent = 'last seen today at ' + ts;
+    }, 15000);
+  });
+  
+</script>
+<script>
+  // Show button when scrolling
+  const backToTopBtn = document.getElementById("backToTop");
+
+  window.onscroll = function () {
+    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+      backToTopBtn.style.display = "block";
+    } else {
+      backToTopBtn.style.display = "none";
+    }
+  };
+
+  // Smooth scroll to top
+  backToTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+
+
+</body>
+</html>
